@@ -13,7 +13,6 @@
 :root {
     --bg: #080d1b;
     --card: #111a2e;
-    --card2: #151f36;
     --blue: #438cff;
     --purple: #9b70ff;
     --white: #f5f7ff;
@@ -50,7 +49,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,13,27,.94);
+    background: rgba(8,13,27,.96);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
 }
@@ -66,7 +65,6 @@ nav {
 .logo {
     font-size: 23px;
     font-weight: 800;
-    color: white;
 }
 
 .logo span {
@@ -75,7 +73,7 @@ nav {
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    gap: 22px;
     list-style: none;
 }
 
@@ -308,7 +306,7 @@ section {
 }
 
 .project-tags span {
-    background: var(--card2);
+    background: #151f36;
     border: 1px solid var(--border);
     padding: 7px 13px;
     border-radius: 7px;
@@ -324,8 +322,8 @@ section {
 }
 
 .unn-logo {
-    width: 95px;
-    height: 95px;
+    width: 105px;
+    height: 105px;
     object-fit: contain;
     background: white;
     padding: 7px;
@@ -347,6 +345,16 @@ section {
     color: #75b6ff;
     font-size: 12px;
     margin-top: 8px;
+}
+
+.training-icon {
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    color: var(--purple);
+    font-size: 35px;
+    flex-shrink: 0;
 }
 
 .volunteer-card h3 {
@@ -692,7 +700,7 @@ classification.
 <div class="education-card">
 
 <img class="unn-logo"
-src="https://www.unn.edu.ng/wp-content/uploads/2023/07/COPY-OF-ETHICAL-POLICY-OF-THE-UNIVERSITY-OF-NIGERIA-2021-CORRECTED.pdf"
+src="Screenshot_20261220-161006(1).png"
 alt="University of Nigeria logo">
 
 <div>
@@ -705,7 +713,8 @@ alt="University of Nigeria logo">
 </div>
 
 <div class="education-card">
-<div class="unn-logo" style="display:grid;place-items:center;color:#006338;font-size:25px;">
+
+<div class="training-icon">
 <i class="fa-solid fa-graduation-cap"></i>
 </div>
 
@@ -714,8 +723,8 @@ alt="University of Nigeria logo">
 <p>Artificial Intelligence & Machine Learning Training</p>
 <p class="status">Currently Learning</p>
 </div>
-</div>
 
+</div>
 </div>
 </section>
 
@@ -784,7 +793,9 @@ Eze Sonia
 </div>
 
 <div class="social-links">
-<a href="https://github.com/Sonia-eze" target="_blank" aria-label="GitHub">
+
+<a href="https://github.com/Sonia-eze"
+target="_blank" aria-label="GitHub">
 <i class="fa-brands fa-github"></i>
 </a>
 
@@ -793,11 +804,12 @@ target="_blank" aria-label="LinkedIn">
 <i class="fa-brands fa-linkedin-in"></i>
 </a>
 
-<a href="mailto:ezesonia2008@gmail.com" aria-label="Email">
+<a href="mailto:ezesonia2008@gmail.com"
+aria-label="Email">
 <i class="fa-solid fa-envelope"></i>
 </a>
-</div>
 
+</div>
 </div>
 </section>
 
