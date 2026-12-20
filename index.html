@@ -3,89 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eze Sonia | AI & Machine Learning</title>
+<title>Eze Sonia | AI & Machine Learning Portfolio</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: #e5e7eb;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080d1b;
+    color: #f1f5f9;
     line-height: 1.7;
 }
 
-header {
-    background: #17243a;
-    padding: 20px;
-    text-align: center;
+:root {
+    --blue: #579bff;
+    --purple: #a78bfa;
+    --card: #121c32;
+    --muted: #a7b2c5;
 }
 
-header h2 {
-    color: #60a5fa;
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(8,13,27,0.95);
+    border-bottom: 1px solid #202d45;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    flex-wrap: wrap;
 }
 
 nav a {
-    color: white;
+    color: #cbd5e1;
     text-decoration: none;
-    margin: 8px;
+    font-size: 14px;
 }
 
-section {
-    padding: 45px 8%;
+nav a:hover {
+    color: var(--blue);
 }
+
+/* HERO */
 
 .hero {
-    text-align: center;
-    padding: 90px 8%;
+    padding: 100px 0;
+    background:
+      radial-gradient(circle at 85% 20%, #1c2e58 0, transparent 35%),
+      radial-gradient(circle at 10% 80%, #241c50 0, transparent 30%);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    color: #9cc7ff;
+    background: #142b4d;
+    border: 1px solid #284d7b;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 13px;
+    margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-size: 35px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 18px;
 }
 
-.hero h2, .section-title {
-    color: #60a5fa;
+.hero h1 span {
+    color: var(--blue);
 }
 
-.card {
-    background: #17243a;
-    padding: 22px;
-    margin: 18px 0;
-    border-radius: 10px;
+.hero h2 {
+    font-size: 23px;
+    color: #c4b5fd;
+    margin-bottom: 18px;
 }
 
-.skills span {
-    display: inline-block;
-    background: #1e3a5f;
-    color: #bfdbfe;
-    padding: 8px 12px;
-    margin: 5px;
-    border-radius: 5px;
+.hero p {
+    color: var(--muted);
+    max-width: 550px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
 }
 
 .btn {
     display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 12px 20px;
+    padding: 12px 23px;
+    border-radius: 8px;
     text-decoration: none;
-    border-radius: 6px;
-    margin-top: 20px;
+    font-weight: bold;
 }
 
-a {
-    color: #60a5fa;
+.primary {
+    background: linear-gradient(120deg, #3987ff, #8065ed);
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #5278ad;
+    color: white;
+}
+
+.profile {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 5px solid #579bff;
+    background: linear-gradient(145deg, #243f70, #30245d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    font-weight: bold;
+    color: #dbeafe;
+    box-shadow: 0 0 45px #376bb855;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.section-heading span {
+    color: var(--blue);
+}
+
+.card {
+    background: linear-gradient(145deg, #15213a, #10192c);
+    border: 1px solid #263754;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.card h3 {
+    color: #93c5fd;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 25px;
+}
+
+.about-note {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid #263754;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.skill-card .symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.skill-list span {
+    background: #1c3152;
+    color: #c5dcff;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* PROJECT */
+
+.project-card {
+    overflow: hidden;
+    background: linear-gradient(130deg, #172746, #171b3c);
+    border: 1px solid #34466d;
+    border-radius: 18px;
+}
+
+.project-top {
+    padding: 35px;
+    background: linear-gradient(110deg, #1b3764, #34265e);
+}
+
+.project-top p {
+    color: #d0dcf2;
+}
+
+.project-body {
+    padding: 30px;
+}
+
+.status {
+    display: inline-block;
+    color: #fcd58a;
+    background: #49391f;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* EDUCATION AND EXPERIENCE */
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(130deg, #172c4d, #24204b);
+    border: 1px solid #405887;
+    border-radius: 18px;
+    padding: 45px 25px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    color: #bfdbfe;
+    text-decoration: none;
+    border: 1px solid #5475a7;
+    padding: 10px 16px;
+    border-radius: 8px;
 }
 
 footer {
-    background: #17243a;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
+    border-top: 1px solid #263754;
+    color: #8492a8;
+    font-size: 13px;
+}
+
+/* PHONE DISPLAY */
+
+@media(max-width: 750px) {
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+        font-size: 60px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
@@ -93,144 +391,239 @@ footer {
 <body>
 
 <header>
-    <h2>Eze Sonia</h2>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<div class="container">
+<nav>
+    <div class="logo">SONIA<span>.</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</div>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-    <h1>Hello, I'm Eze Sonia</h1>
-    <h2>AI and Machine Learning Learner</h2>
+<div class="container hero-content">
+
+<div class="hero-text">
+    <div class="tag">WELCOME TO MY PORTFOLIO</div>
+    <h1>Hello, I'm <span>Eze Sonia</span></h1>
+    <h2>AI & Machine Learning Learner</h2>
     <p>
-        I'm passionate about Artificial Intelligence and
-        Machine Learning, and I'm working towards becoming
-        an AI Engineer.
+        I'm passionate about using technology and Artificial
+        Intelligence to solve real-world problems. I'm building
+        my skills in programming, data analysis and machine learning
+        as I work towards becoming an AI Engineer.
     </p>
-    <a class="btn" href="#about">Explore My Portfolio</a>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn primary">Explore My Projects</a>
+        <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+</div>
+
+<div class="profile">SE</div>
+
+</div>
 </section>
 
 <section id="about">
-    <h2 class="section-title">About Me</h2>
-    <div class="card">
+<div class="container">
+<div class="section-heading">
+    <h2>About <span>Me</span></h2>
+    <p>A little about my background and journey.</p>
+</div>
+
+<div class="about-grid">
+    <div class="card about-note">
+        <h3>Who I Am</h3>
         <p>
-            I'm a 200-level Plant Science and Biotechnology
-            student at the University of Nigeria, Nsukka.
+            I'm Eze Sonia, a 200-level Plant Science and
+            Biotechnology student at the University of Nigeria,
+            Nsukka.
         </p>
         <p>
-            I'm currently learning Artificial Intelligence
-            and Machine Learning through Tech4Youth.
-            My learning journey includes Python, data analysis,
+            I'm currently learning Artificial Intelligence and
+            Machine Learning through Tech4Youth. My learning journey
+            includes Python programming, data analysis,
             data visualization and machine learning fundamentals.
         </p>
         <p>
-            My goal is to become an AI Engineer and develop
-            practical technology solutions.
+            I enjoy learning new technologies and exploring ways
+            they can solve practical problems, especially in
+            agriculture and everyday life.
         </p>
     </div>
+
+    <div class="card about-note">
+        <h3>My Career Goal</h3>
+        <p>
+            My goal is to become an AI Engineer, build useful
+            intelligent systems and contribute to technology-driven
+            solutions that make a difference.
+        </p>
+        <h3>My Interests</h3>
+        <p>
+            Artificial Intelligence, Machine Learning,
+            Data Science and Agricultural Technology.
+        </p>
+    </div>
+</div>
+</div>
 </section>
 
 <section id="skills">
-    <h2 class="section-title">My Skills</h2>
+<div class="container">
+<div class="section-heading">
+    <h2>My <span>Skills</span></h2>
+    <p>Technologies and tools I'm learning and using.</p>
+</div>
 
-    <div class="card">
-        <h3>Programming and Data Analysis</h3>
-        <div class="skills">
-            <span>Python</span>
-            <span>Pandas</span>
-            <span>NumPy</span>
-            <span>Matplotlib</span>
-            <span>Seaborn</span>
-        </div>
-    </div>
+<div class="skills-grid">
 
-    <div class="card">
-        <h3>Web Development</h3>
-        <div class="skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-        </div>
+<div class="skill-card">
+    <div class="symbol">⌨️</div>
+    <h3>Programming</h3>
+    <div class="skill-list">
+        <span>Python</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
     </div>
+</div>
 
-    <div class="card">
-        <h3>Other Learning Areas</h3>
-        <div class="skills">
-            <span>Machine Learning Fundamentals</span>
-            <span>Hugging Face - Learning</span>
-            <span>CorelDRAW</span>
-        </div>
+<div class="skill-card">
+    <div class="symbol">📊</div>
+    <h3>Data Analysis</h3>
+    <div class="skill-list">
+        <span>Pandas</span>
+        <span>NumPy</span>
+        <span>Matplotlib</span>
+        <span>Seaborn</span>
     </div>
+</div>
+
+<div class="skill-card">
+    <div class="symbol">🤖</div>
+    <h3>AI & Other Tools</h3>
+    <div class="skill-list">
+        <span>ML Fundamentals</span>
+        <span>Hugging Face - Learning</span>
+        <span>Google Colab</span>
+        <span>CorelDRAW</span>
+    </div>
+</div>
+
+</div>
+</div>
 </section>
 
 <section id="projects">
-    <h2 class="section-title">My Project</h2>
-    <div class="card">
-        <h3>Plant Disease Detection System</h3>
-        <p><strong>Status:</strong> In Progress</p>
+<div class="container">
+<div class="section-heading">
+    <h2>Featured <span>Project</span></h2>
+    <p>Exploring practical applications of Artificial Intelligence.</p>
+</div>
+
+<div class="project-card">
+    <div class="project-top">
+        <p>AGRICULTURE × ARTIFICIAL INTELLIGENCE</p>
+        <h2>Plant Disease Detection System</h2>
+        <p>A machine learning project focused on plant health.</p>
+    </div>
+
+    <div class="project-body">
+        <div class="status">IN PROGRESS</div>
         <p>
-            I'm developing a machine learning project
-            focused on detecting diseases across different
-            plant types, including cassava and okra.
-            The project explores how AI can support
-            agricultural practices.
+            I'm developing a Plant Disease Detection System
+            that explores how machine learning can help identify
+            diseases across different plant types, including
+            cassava and okra.
+        </p>
+        <br>
+        <h3>Project Focus</h3>
+        <p>
+            Applying AI and image classification techniques
+            to explore agricultural challenges and support
+            plant health monitoring.
         </p>
     </div>
+</div>
+</div>
 </section>
 
 <section id="education">
-    <h2 class="section-title">Education and Training</h2>
+<div class="container">
+<div class="section-heading">
+    <h2>Education & <span>Experience</span></h2>
+    <p>My academic background and practical experience.</p>
+</div>
 
-    <div class="card">
-        <h3>University of Nigeria, Nsukka</h3>
-        <p>Plant Science and Biotechnology</p>
-        <p>200 Level - Bachelor's Degree in Progress</p>
-    </div>
+<div class="two-columns">
 
-    <div class="card">
-        <h3>Tech4Youth</h3>
-        <p>Artificial Intelligence and Machine Learning Training</p>
-    </div>
-</section>
+<div class="card">
+    <h3>Education</h3>
+    <p><strong>University of Nigeria, Nsukka</strong></p>
+    <p>Plant Science and Biotechnology</p>
+    <p>200 Level — Bachelor's Degree in Progress</p>
+</div>
 
-<section id="experience">
-    <h2 class="section-title">Volunteer Experience</h2>
-    <div class="card">
-        <h3>Church Media Team Volunteer</h3>
-        <p>
-            Supporting camera operation, video recording,
-            video editing assistance and projection.
-        </p>
-        <p>Over one year of volunteer experience.</p>
-    </div>
+<div class="card">
+    <h3>Professional Training</h3>
+    <p><strong>Tech4Youth</strong></p>
+    <p>Artificial Intelligence and Machine Learning Training</p>
+</div>
+
+<div class="card">
+    <h3>Volunteer Experience</h3>
+    <p><strong>Church Media Team Volunteer</strong></p>
+    <p>
+        Over one year supporting camera operation,
+        video recording, editing assistance and projection.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Creative Skills</h3>
+    <p><strong>Graphic Design</strong></p>
+    <p>
+        Comfortable using CorelDRAW for graphic design
+        and creative work.
+    </p>
+</div>
+
+</div>
+</div>
 </section>
 
 <section id="contact">
-    <h2 class="section-title">Contact Me</h2>
-    <div class="card">
-        <p>Email: ezesonia2008@gmail.com</p>
-        <p>
-            GitHub:
-            <a href="https://github.com/Sonia-eze">
-                Visit my GitHub
-            </a>
-        </p>
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/eze-sonia-bb0596454/">
-                Visit my LinkedIn
-            </a>
-        </p>
+<div class="container">
+<div class="contact-box">
+    <h2>Let's <span>Connect</span></h2>
+    <p>
+        I'm open to learning opportunities, collaboration
+        and meaningful conversations about technology.
+    </p>
+
+    <div class="contact-links">
+        <a href="mailto:ezesonia2008@gmail.com">Email Me</a>
+        <a href="https://github.com/Sonia-eze" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/eze-sonia-bb0596454/" target="_blank">LinkedIn</a>
     </div>
+</div>
+</div>
 </section>
 
+</main>
+
 <footer>
-    <p>© 2026 Eze Sonia</p>
-    <p>Learning, Building and Growing in Technology.</p>
+    <p>© 2026 Eze Sonia | AI & Machine Learning Portfolio</p>
+    <p>Learning. Building. Growing.</p>
 </footer>
 
 </body>
